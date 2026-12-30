@@ -1,5 +1,6 @@
-// URL base de nuestra API; si no está en el .env usamos localhost por defecto
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/$/, '');
+// URL base de nuestra API; si el usuario olvidó poner "/api" al final, se lo agregamos
+const rawApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/$/, '');
+const API_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 const STORAGE_TOKEN_KEY = 'rutacun_token';
 const STORAGE_USER_KEY = 'rutacun_usuario';
